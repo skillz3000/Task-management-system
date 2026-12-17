@@ -29,7 +29,7 @@ def main():
             try:
                 add_task(title, description, due_date)
             except ValueError as error:
-                print("Error:", error)
+                print(error)
 
         elif choice == "2":
             if not tasks:
@@ -38,12 +38,12 @@ def main():
 
             print("\nAll Tasks:")
 
-            for index, task in enumerate(tasks):
+            for index, task in enumerate(tasks, start=1):
                 status = "Completed" if task["completed"] else "Pending"
                 print(f"{index}. {task['title']} - {status}")
 
             try:
-                index = int(input("Enter task index: "))
+                index = int(input("Enter task number: "))
                 mark_task_as_complete(index)
             except ValueError:
                 print("Please enter a valid number.")

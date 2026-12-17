@@ -3,21 +3,21 @@ from datetime import datetime
 
 
 def validate_task_title(title):
-    if not title.strip():
+    if len(title.strip()) == 0:
         raise ValueError("Task title cannot be empty.")
 
     if len(title.strip()) < 3:
-        raise ValueError("Task title must be at least 3 characters long.")
+        raise ValueError("Task title must contain at least 3 characters.")
 
     return True
 
 
 def validate_task_description(description):
-    if not description.strip():
+    if len(description.strip()) == 0:
         raise ValueError("Task description cannot be empty.")
 
     if len(description.strip()) < 5:
-        raise ValueError("Task description must be at least 5 characters long.")
+        raise ValueError("Task description must contain at least 5 characters.")
 
     return True
 
